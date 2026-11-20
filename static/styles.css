@@ -1,0 +1,487 @@
+
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   LOGIN E CADASTRO PESSOA
+========================= */
+
+.pagina-login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url('/static/img/img.jpg') no-repeat center center;
+    background-size: cover;
+    font-family: Arial, sans-serif;
+}
+
+.login-area {
+    width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo {
+    color: #fff;
+    font-size: 45px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.container {
+    width: 420px;
+    background-color: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    color: #fff;
+    padding: 30px 40px;
+}
+
+.container h1 {
+    font-size: 36px;
+    text-align: center;
+}
+
+.input-box {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    margin: 30px 0;
+}
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 40px;
+    outline: none;
+    color: #fff;
+    font-size: 16px;
+    padding: 20px;
+}
+
+.input-box input::placeholder {
+    color: #eee;
+}
+
+.input-box i {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+}
+
+.remember-forgot {
+    display: flex;
+    justify-content: space-between;
+    margin: -15px 0 15px;
+}
+
+.remember-forgot label input {
+    margin-right: 5px;
+}
+
+.remember-forgot a,
+.register-link a {
+    text-decoration: none;
+    color: #fff;
+}
+
+.remember-forgot a:hover,
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+.login {
+    width: 100%;
+    height: 50px;
+    background-color: #fff;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #333;
+    font-weight: 600;
+}
+
+.login:hover {
+    background-color: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    color: #fff;
+    transition: 0.5s;
+}
+
+.register-link {
+    font-size: 14px;
+    text-align: center;
+    margin: 20px 0 15px;
+}
+
+/* =========================
+   GARAGEM
+========================= */
+
+.pagina-garagem {
+    min-height: 100vh;
+    background: url('/static/img/img.jpg') no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+.topo-garagem {
+    width: 100%;
+    min-height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: rgba(0, 0, 0, 0.35);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.logo-garagem {
+    color: white;
+    font-size: 35px;
+}
+
+.btn-cadastrar {
+    background: white;
+    color: #333;
+    text-decoration: none;
+    padding: 14px 22px;
+    border-radius: 40px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-cadastrar:hover {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+}
+
+.conteudo-garagem {
+    width: 85%;
+    max-width: 1100px;
+    margin: 45px auto;
+}
+
+.titulo-garagem {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 5px black;
+}
+
+.descricao-garagem {
+    text-align: center;
+    color: #eee;
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+.painel-vagas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.vaga {
+    min-height: 210px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+
+    background: rgba(0, 0, 0, 0.45);
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 15px;
+
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+}
+
+.vaga:hover {
+    background: rgba(0, 0, 0, 0.65);
+    transform: translateY(-4px);
+}
+
+.vaga h2 {
+    font-size: 27px;
+    color: white;
+}
+
+.vaga p {
+    color: #eee;
+    font-size: 14px;
+}
+
+.vaga select {
+    width: 100%;
+    max-width: 250px;
+    height: 45px;
+    padding: 0 15px;
+
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 40px;
+
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+
+    outline: none;
+    cursor: pointer;
+}
+
+.vaga select option {
+    background: #222;
+    color: white;
+}
+
+/* =========================
+   CADASTRO DE CARRO
+========================= */
+
+.pagina-cadastro-carro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+
+    background: url('/static/img/img.jpg') no-repeat center center;
+    background-size: cover;
+
+    font-family: Arial, sans-serif;
+}
+
+.cadastro-carro-area {
+    width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.container-carro {
+    width: 100%;
+    background-color: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    color: white;
+    padding: 30px 40px;
+}
+
+.container-carro h1 {
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.container-carro form {
+    display: flex;
+    flex-direction: column;
+}
+
+.container-carro .input-box {
+    margin: 15px 0;
+}
+
+.container-carro .input-box input {
+    font-size: 14px;
+}
+
+.container-carro .login {
+    margin-top: 15px;
+}
+
+.container-carro .register-link {
+    margin-bottom: 0;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 600px) {
+
+    .topo-garagem {
+        padding: 15px 20px;
+    }
+
+    .logo-garagem {
+        font-size: 28px;
+    }
+
+    .btn-cadastrar {
+        font-size: 11px;
+        padding: 12px 15px;
+    }
+
+    .conteudo-garagem {
+        width: 90%;
+        margin: 30px auto;
+    }
+
+    .painel-vagas {
+        grid-template-columns: 1fr;
+    }
+
+    .vaga {
+        min-height: 190px;
+    }
+
+    .cadastro-carro-area {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .container-carro {
+        padding: 25px 20px;
+    }
+
+    .container-carro h1 {
+        font-size: 24px;
+    }
+}
+
+
+
+
+/* =========================
+   NOVOS RECURSOS DO SGL
+========================= */
+
+/* Mensagens de sucesso e erro */
+
+.alert {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.alert.sucesso {
+    background: rgba(0, 150, 0, 0.75);
+    color: white;
+}
+
+.alert.erro {
+    background: rgba(200, 0, 0, 0.75);
+    color: white;
+}
+
+/* Informações dos veículos */
+
+.vaga p {
+    width: 100%;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Formulários dentro das vagas */
+
+.vaga form {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Botão de remover */
+
+.btn-remover {
+    width: 100%;
+    max-width: 250px;
+    height: 40px;
+    background: rgba(180, 0, 0, 0.85);
+    color: white;
+    border: 1px solid white;
+    border-radius: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-remover:hover {
+    background: #a00000;
+}
+
+/* Busca de veículos */
+
+.conteudo-garagem > form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.conteudo-garagem > form input {
+    width: 250px;
+    height: 42px;
+    padding: 10px 15px;
+    border: 2px solid white;
+    border-radius: 40px;
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    outline: none;
+}
+
+.conteudo-garagem > form input::placeholder {
+    color: #eee;
+}
+
+.conteudo-garagem > form button {
+    height: 42px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.conteudo-garagem > form a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.conteudo-garagem > form a:hover {
+    text-decoration: underline;
+}
+
+.btn-sair {
+    display: inline-block;
+    padding: 10px 25px;
+    background: white;
+    color: black;
+    border: 1px solid white;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-sair:hover {
+    background: #ddd;
+}

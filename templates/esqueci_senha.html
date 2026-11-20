@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+    <title>Recuperar Senha - SGL</title>
+</head>
+
+<body class="pagina-login">
+
+    <div class="login-area">
+
+        <h1 class="logo">SGL</h1>
+
+        <main class="container">
+
+            <form method="POST" action="{{ url_for('esqueci_senha') }}">
+
+                <h1>RECUPERAR SENHA</h1>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for categoria, mensagem in messages %}
+                            <p class="alert {{ categoria }}">{{ mensagem }}</p>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <div class="input-box">
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="E-mail cadastrado"
+                        required>
+                    <i class="bx bxs-user"></i>
+                </div>
+
+                <div class="input-box">
+                    <input
+                        type="password"
+                        name="senha"
+                        placeholder="Nova senha"
+                        required>
+                    <i class="bx bxs-lock-alt"></i>
+                </div>
+
+                <div class="input-box">
+                    <input
+                        type="password"
+                        name="confirmar_senha"
+                        placeholder="Confirme a nova senha"
+                        required>
+                    <i class="bx bxs-lock-alt"></i>
+                </div>
+
+                <button type="submit" class="login">
+                    ALTERAR SENHA
+                </button>
+
+                <div class="register-link">
+                    <a href="{{ url_for('index') }}">
+                        VOLTAR PARA O LOGIN
+                    </a>
+                </div>
+
+            </form>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

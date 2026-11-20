@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+    <title>Cadastro SGL</title>
+</head>
+
+<body class="pagina-login">
+
+    <div class="login-area">
+
+        <h1 class="logo">SGL</h1>
+
+        <main class="container">
+
+            <form method="POST" action="{{ url_for('cadastro') }}">
+
+                <h1>Cadastro SGL</h1>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for categoria, mensagem in messages %}
+                            <p class="alert {{ categoria }}">{{ mensagem }}</p>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <div class="input-box">
+                    <input
+                        name="email"
+                        placeholder="Digite seu email"
+                        type="email"
+                        required>
+                    <i class="bx bxs-user"></i>
+                </div>
+
+                <div class="input-box">
+                    <input
+                        name="senha"
+                        placeholder="Digite uma senha"
+                        type="password"
+                        required>
+                    <i class="bx bxs-lock-alt"></i>
+                </div>
+
+                <div class="input-box">
+                    <input
+                        name="confirmar_senha"
+                        placeholder="Confirme sua senha"
+                        type="password"
+                        required>
+                    <i class="bx bxs-lock-alt"></i>
+                </div>
+
+                <button type="submit" class="login">
+                    CADASTRAR
+                </button>
+
+                <div class="register-link">
+                    <p>
+                        Já tem uma conta?
+                        <a href="{{ url_for('index') }}">Fazer login</a>
+                    </p>
+                </div>
+
+            </form>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

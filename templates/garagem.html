@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Garagem SGL</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+        <a href="{{ url_for('sair') }}" class="btn-sair">Sair</a>
+
+<body class="pagina-garagem">
+
+    <header class="topo-garagem">
+
+        <h1 class="logo-garagem">SGL</h1>
+
+        <a href="{{ url_for('cadastrar_carro') }}" class="btn-cadastrar">
+            + CADASTRAR CARRO
+        </a>
+
+    </header>
+
+    <main class="conteudo-garagem">
+
+        <h1 class="titulo-garagem">GARAGEM</h1>
+
+        <p class="descricao-garagem">
+            Acompanhe os veículos e seus respectivos status.
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for categoria, mensagem in messages %}
+                    <p class="alert {{ categoria }}">{{ mensagem }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Busca de veículos -->
+        <form action="{{ url_for('buscar') }}" method="GET">
+            <input
+                type="text"
+                name="placa"
+                placeholder="Buscar pela placa"
+                required>
+
+            <button type="submit">BUSCAR</button>
+
+            <a href="{{ url_for('garagem') }}">VER TODOS</a>
+        </form>
+
+        {% if busca and not veiculos %}
+            <p>Nenhum veículo encontrado com a placa {{ busca }}.</p>
+        {% endif %}
+
+        <section class="painel-vagas">
+
+            {% for numero_vaga in ["A1", "A2", "A3", "A4"] %}
+
+                {% set encontrado = namespace(veiculo=none) %}
+
+                {% for item in veiculos %}
+                    {% if item.vaga == numero_vaga %}
+                        {% set encontrado.veiculo = item %}
+                    {% endif %}
+                {% endfor %}
+
+                <div class="vaga">
+
+                    <h2>VAGA {{ numero_vaga }}</h2>
+
+                    {% if encontrado.veiculo %}
+
+                        <p><strong>Proprietário:</strong> {{ encontrado.veiculo.nome }}</p>
+
+                        <p><strong>Modelo:</strong> {{ encontrado.veiculo.modelo }}</p>
+
+                        <p><strong>Placa:</strong> {{ encontrado.veiculo.placa }}</p>
+
+                        <p><strong>Cor:</strong> {{ encontrado.veiculo.cor }}</p>
+
+                        <p><strong>CPF:</strong> {{ encontrado.veiculo.cpf }}</p>
+
+                        <p><strong>Telefone:</strong> {{ encontrado.veiculo.telefone }}</p>
+
+                        <p><strong>Status:</strong></p>
+
+                        <form
+                            action="{{ url_for('atualizar_status', placa=encontrado.veiculo.placa) }}"
+                            method="POST">
+
+                            <select name="status" onchange="this.form.submit()">
+
+                                <option value="EM ESPERA"
+                                    {% if encontrado.veiculo.status == "EM ESPERA" %}selected{% endif %}>
+                                    EM ESPERA
+                                </option>
+
+                                <option value="EM ANDAMENTO"
+                                    {% if encontrado.veiculo.status == "EM ANDAMENTO" %}selected{% endif %}>
+                                    EM ANDAMENTO
+                                </option>
+
+                                <option value="PRONTO"
+                                    {% if encontrado.veiculo.status == "PRONTO" %}selected{% endif %}>
+                                    PRONTO
+                                </option>
+
+                            </select>
+
+                        </form>
+
+                        <form
+                            action="{{ url_for('remover', placa=encontrado.veiculo.placa) }}"
+                            method="POST"
+                            onsubmit="return confirm('Deseja realmente remover este veículo?')">
+
+                            <button type="submit" class="btn-remover">
+                                REMOVER VEÍCULO
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <p>Vaga disponível</p>
+                        <p>SEM VEÍCULO</p>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+</body>
+</html>

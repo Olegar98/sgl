@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastrar Carro</title>
+
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body class="pagina-cadastro-carro">
+
+    <div class="cadastro-carro-area">
+
+        <h1 class="logo">SGL</h1>
+
+        <main class="container-carro">
+
+            <form method="POST" action="{{ url_for('cadastrar_carro') }}">
+
+                <h1>CADASTRAR CARRO</h1>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for categoria, mensagem in messages %}
+                            <p class="alert {{ categoria }}">{{ mensagem }}</p>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <div class="input-box">
+                    <input
+                        type="text"
+                        name="nome"
+                        placeholder="Nome do proprietário"
+                        required>
+                    <i class="bx bxs-user"></i>
+                </div>
+
+                <div class="input-box">
+                    <input
+                        type="text"
+                        name="modelo"
+                        placeholder="Modelo do carro"
+                        required>
+                    <i class="bx bxs-car"></i>
+                </div>
+
+                <div class="input-box">
+                    <input
+                        type="text"
+                        name="placa"
+                        placeholder="Placa do carro"
+                        required>
+                    <i class="bx bxs-id-card"></i>
+                </div>
+
+                <div class="input-box">
+                    <input
+                        type="text"
+                        name="cor"
+                        placeholder="Cor do carro"
+                        required>
+                    <i class="bx bxs-palette"></i>
+                </div>
+
+                <div class="input-box">
+                    <input
+                        type="text"
+                        name="cpf"
+                        placeholder="CPF do proprietário"
+                        required>
+                    <i class="bx bxs-user-detail"></i>
+                </div>
+
+                <div class="input-box">
+                    <input
+                        type="tel"
+                        name="telefone"
+                        placeholder="Telefone"
+                        required>
+                    <i class="bx bxs-phone"></i>
+                </div>
+
+                <button type="submit" class="login">
+                    CADASTRAR
+                </button>
+
+                <div class="register-link">
+                    <a href="{{ url_for('garagem') }}">
+                        VOLTAR PARA GARAGEM
+                    </a>
+                </div>
+
+            </form>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
