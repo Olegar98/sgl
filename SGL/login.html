@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="styles.css">
+
+    <title>SGL</title>
+</head>
+
+<body>
+
+    <div class="login-area">
+
+        <h1 class="logo">SGL</h1>
+
+        <main class="container">
+
+            <form id="formLogin">
+
+                <h1>Login SGL</h1>
+
+                <!-- Caixa de usuário -->
+                <div class="input-box">
+                    <input
+                        id="emailLogin"
+                        placeholder="Usuário"
+                        type="email"
+                        required>
+                    <i class="bx bxs-user"></i>
+                </div>
+
+                <!-- Caixa da senha -->
+                <div class="input-box">
+                    <input
+                        id="senhaLogin"
+                        placeholder="Senha"
+                        type="password"
+                        required>
+                    <i class="bx bxs-lock-alt"></i>
+                </div>
+
+                <!-- Lembrar senha e esqueci senha -->
+                <div class="remember-forgot">
+                    <label>
+                        <input type="checkbox">
+                        Lembrar minha senha
+                    </label>
+
+                    <a href="#">Esqueci minha senha</a>
+                </div>
+
+                <button type="submit" class="login">
+                    Login
+                </button>
+
+                <div class="register-link">
+                    <p>Não tem conta?
+                        <a href="cadastro_pessoa.html">Cadastre-se</a>
+                    </p>
+                </div>
+
+            </form>
+
+        </main>
+
+    </div>
+
+    <script>
+        document.getElementById("formLogin").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const email = document.getElementById("emailLogin").value;
+            const senha = document.getElementById("senhaLogin").value;
+
+            const emailCadastrado = localStorage.getItem("email");
+            const senhaCadastrada = localStorage.getItem("senha");
+
+            if (email === emailCadastrado && senha === senhaCadastrada) {
+
+                alert("Login realizado com sucesso!");
+
+                window.location.href = "garagem.html";
+
+            } else {
+
+                alert("Email ou senha incorretos!");
+                
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>
